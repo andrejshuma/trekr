@@ -1,3 +1,5 @@
 # Trekr Phase 2 specification
 
-The current spec is in the [local issue tracker](../.scratch/phase-2/spec.md).
+- [Current specification](../.scratch/phase-2/spec.md)
+- [Sprint plan and Kanban instructions](../.scratch/phase-2/sprints.md)
+- [Historical delivery plan (redacted PDF)](trekr-delivery-plan.pdf)
