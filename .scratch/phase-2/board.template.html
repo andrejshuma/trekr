@@ -6,38 +6,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trekr · Phase 2 Kanban</title>
 <style>
+  :root { --bg: #f4f6fb; --surface: #fff; --ink: #1a2233; --muted: #5a6b85; --line: #dbe2ee; --accent: #3b5bdb; }
   * { box-sizing: border-box; }
-  body { margin: 0 auto; padding: clamp(1rem, 3vw, 3rem); max-width: 100rem; background: #f2f5f9;
-    color: #19273b; font: 1rem/1.5 system-ui, sans-serif; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0; }
+  body { margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); max-width: 100rem; background: var(--bg); color: var(--ink);
+    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0; letter-spacing: -.02em; }
   h2 { margin: 0; }
-  a { color: #15528a; }
-  :focus-visible { outline: 3px solid #15528a; outline-offset: 3px; }
-  p { margin: .5rem 0 1rem; }
-  header a + a { margin-left: 1rem; }
-  .filters { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-  .filter { display: grid; gap: .25rem; max-width: 100%; font-weight: 650; }
-  select, button { font: inherit; color: inherit; background: white; border: 1px solid #899ab0;
-    border-radius: .5rem; padding: .5rem .75rem; }
-  select { max-width: 100%; }
-  button { cursor: pointer; }
-  button:hover { border-color: #15528a; background: #f7fbff; }
-  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-    align-items: start; gap: .75rem; }
-  .lane { min-width: 0; padding: .75rem; border-radius: .75rem; background: #e4ebf3;
-    border-top: .25rem solid #607592; }
-  .lane[data-state="Blocked"] { border-color: #a36410; }
-  .lane[data-state="Ready"], .lane[data-state="Done"] { border-color: #297652; }
-  .lane[data-state="In progress"] { border-color: #296ca8; }
-  .lane h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
-  ul { padding-left: 1.3rem; }
-  .lane ul { padding: 0; margin: 0; list-style: none; }
-  .card { width: 100%; text-align: left; margin: 0 0 .5rem; overflow-wrap: anywhere; }
-  .card strong, .card small { display: block; }
-  small, .muted { color: #485b72; }
-  dialog { width: min(42rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto;
-    border: 1px solid #899ab0; border-radius: .75rem; padding: clamp(1rem, 3vw, 1.5rem); color: inherit; }
-  dialog::backdrop { background: #19273b99; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: .25rem; }
+  p { margin: .4rem 0 1rem; }
+  .lede { color: var(--muted); max-width: 60ch; }
+  .links a + a { margin-left: 1rem; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: end; flex-wrap: wrap; gap: .75rem;
+    background: var(--bg); padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  .filter { display: grid; gap: .2rem; font-weight: 600; font-size: .85rem; color: var(--muted); }
+  select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+    border-radius: .5rem; padding: .45rem .6rem; min-width: 10rem; }
+  button { font: inherit; cursor: pointer; }
+  .ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: .5rem;
+    padding: .45rem .8rem; }
+  .ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .count { margin-left: auto; color: var(--muted); font-size: .9rem; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start;
+    gap: .9rem; margin-top: 1rem; }
+  .lane { min-width: 0; display: flex; flex-direction: column; gap: .5rem; padding: .8rem; border-radius: .9rem;
+    background: #e9edf6; border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .lane[data-lane="Ready"] { border-top-color: #2b8a5b; }
+  .lane[data-lane="In progress"] { border-top-color: #1971c2; }
+  .lane[data-lane="Blocked"] { border-top-color: #e8930c; }
+  .lane[data-lane="Done"] { border-top-color: #868e96; }
+  .lane h2 { display: flex; align-items: center; gap: .4rem; font-size: 1rem; }
+  .lane h2 span { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 0 .5rem;
+    font-size: .85rem; color: var(--muted); }
+  .list { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .card { display: block; width: 100%; text-align: left; padding: .6rem .7rem; border: 1px solid var(--line);
+    border-left: 3px solid var(--accent); border-radius: .6rem; background: var(--surface); color: inherit;
+    box-shadow: 0 1px 2px #1a22330d; overflow-wrap: anywhere; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 2px 8px #1a22331f; }
+  .card[aria-grabbed="true"] { outline: 3px dashed var(--accent); }
+  .card strong { display: block; margin-bottom: .15rem; }
+  .card small { display: block; color: var(--muted); font-size: .8rem; }
+  .card .warn { color: #9a6700; font-weight: 600; }
+  .lane.over { background: #dfe6f7; outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .empty { color: var(--muted); font-size: .9rem; }
+  dialog { width: min(42rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; border: 1px solid var(--line);
+    border-radius: .9rem; padding: clamp(1rem, 3vw, 1.5rem); color: inherit; box-shadow: 0 12px 40px #1a22334d; }
+  dialog::backdrop { background: #1a223399; }
   dialog form { text-align: right; }
   dialog h2 { margin-top: .5rem; }
   dt { font-weight: 700; }
@@ -49,22 +64,24 @@
 <body>
 <header>
   <h1>Trekr · Phase 2 Kanban</h1>
-  <p>Read-only snapshot of the Markdown tickets. Filter by sprint or assignee, then open a card for details.</p>
-  <a href="sprints.md">Sprint plan</a>
-  <a href="../../docs/trekr-delivery-plan.pdf">Original plan (redacted PDF)</a>
+  <p class="lede">Snapshot of the Markdown tickets in <code>.scratch/phase-2/issues/</code>. Drag a card to move it between
+    columns, click it for details, and filter by sprint or assignee. Dragging is a visual preview only: nothing is saved
+    anywhere, and reload restores the ticket files.</p>
+  <p class="links"><a href="sprints.md">Sprint plan</a><a href="CONTRIBUTING.md">Contributing</a><a href="../../docs/trekr-delivery-plan.pdf">Original plan (redacted PDF)</a></p>
 </header>
 <main>
-  <div class="filters">
-    <div class="filter"><label for="sprint">Sprint</label><select id="sprint"><option value="">All sprints</option></select></div>
-    <div class="filter"><label for="assignee">Assignee</label><select id="assignee"><option value="">All assignees</option></select></div>
-    <button id="clear" type="button">Clear filters</button>
+  <div class="bar">
+    <label class="filter">Sprint <select id="sprint"><option value="">All sprints</option></select></label>
+    <label class="filter">Assignee <select id="assignee"><option value="">All assignees</option></select></label>
+    <button id="clear" class="ghost" type="button">Clear filters</button>
+    <button id="reset" class="ghost" type="button" hidden>Reset preview</button>
+    <span id="count" class="count" role="status"></span>
   </div>
-  <p id="count" role="status"></p>
   <div class="board" id="board"></div>
   <noscript>Enable JavaScript to use the board, or open the sprint plan above.</noscript>
 </main>
 <dialog id="ticket" aria-labelledby="ticket-title">
-  <form method="dialog"><button autofocus>Close</button></form>
+  <form method="dialog"><button class="ghost" autofocus>Close</button></form>
   <h2 id="ticket-title"></h2>
   <p id="summary"></p>
   <dl id="metadata"></dl>
@@ -81,27 +98,32 @@
   const get = id => document.getElementById(id);
   const tickets = JSON.parse(get('tickets').textContent);
   const byId = new Map(tickets.map(ticket => [ticket.id, ticket]));
-  const lanes = ['Backlog', 'Ready', 'In progress', 'Blocked', 'Done'];
-  const done = ticket => ['done', 'resolved'].includes(ticket.status.toLowerCase());
-  const lane = ticket => {
-    if (done(ticket)) return 'Done';
-    if (ticket.blockers.some(id => !done(byId.get(id)))) return 'Blocked';
-    if (['in-progress', 'in progress', 'claimed'].includes(ticket.status.toLowerCase())) return 'In progress';
-    return ticket.status === 'ready-for-agent' ? 'Ready' : 'Backlog';
-  };
-  function element(tag, text, className) {
+  const LANES = ['Backlog', 'Ready', 'In progress', 'Blocked', 'Done'];
+  // shortcut: session-only preview, no persistence; upgrade to a local helper if edits must land in files.
+  const previewLane = new Map();
+  const element = (tag, text, className) => {
     const node = document.createElement(tag);
-    node.textContent = text;
+    if (text !== undefined) node.textContent = text;
     if (className) node.className = className;
     return node;
-  }
+  };
   const label = ticket => `${ticket.id}: ${ticket.title}`;
-
-  function openTicket(ticket) {
+  const done = ticket => ['done', 'resolved'].includes(ticket.status.toLowerCase());
+  const sourceStatus = ticket => {
+    const status = ticket.status.toLowerCase();
+    if (['done', 'resolved'].includes(status)) return 'Done';
+    if (ticket.blockers.some(id => !done(byId.get(id)))) return 'Blocked';
+    if (['in-progress', 'claimed'].includes(status)) return 'In progress';
+    return status === 'ready-for-agent' ? 'Ready' : 'Backlog';
+  };
+  const laneOf = id => previewLane.get(id) ?? sourceStatus(byId.get(id));
+  function openTicket(id) {
+    const ticket = byId.get(id);
     get('ticket-title').textContent = label(ticket);
     get('summary').textContent = ticket.summary;
     get('metadata').replaceChildren(...Object.entries({ Sprint: ticket.sprint, Assignee: ticket.assignee,
-      Status: ticket.status, Lane: lane(ticket) }).flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
+      Status: ticket.status, 'Status in ticket file': sourceStatus(ticket), 'Board position (preview)': laneOf(id),
+    }).flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
     get('blockers').replaceChildren(...(ticket.blockers.length ? ticket.blockers.map(id => {
       const prerequisite = byId.get(id);
       return element('li', `${label(prerequisite)} — ${done(prerequisite) ? 'done' : 'open'}`);
@@ -118,34 +140,57 @@
     get('ticket').showModal();
   }
 
+  let dragged = null;
   function render() {
     const visible = tickets.filter(ticket => ['sprint', 'assignee'].every(key => !get(key).value || ticket[key] === get(key).value));
     get('count').textContent = `${visible.length} of ${tickets.length} tickets`;
+    get('reset').hidden = previewLane.size === 0;
     get('board').replaceChildren();
     if (!visible.length) {
       get('board').append(element('p', 'No tickets match these filters.'));
       return;
     }
-    for (const state of lanes) {
+    for (const state of LANES) {
+      const group = visible.filter(ticket => laneOf(ticket.id) === state);
       const section = element('section', '', 'lane');
-      section.dataset.state = state;
-      const group = visible.filter(ticket => lane(ticket) === state);
-      const heading = element('h2', `${state} · ${group.length}`);
-      if (!group.length) {
-        section.append(heading, element('p', 'No tickets', 'muted'));
-      } else {
-        const list = document.createElement('ul');
-        for (const ticket of group) {
-          const card = element('button', '', 'card');
-          card.type = 'button';
-          card.append(element('strong', label(ticket)), element('small', ticket.assignee), element('small', `Sprint ${ticket.sprint}`));
-          card.addEventListener('click', () => openTicket(ticket));
-          const item = document.createElement('li');
-          item.append(card);
-          list.append(item);
+      section.dataset.lane = state;
+      section.append(element('h2', state), element('span', group.length));
+      const list = element('ul', '', 'list');
+      for (const ticket of group) {
+        const card = element('button', '', 'card');
+        card.type = 'button';
+        card.draggable = true;
+        card.setAttribute('aria-label', `Ticket ${ticket.id}: ${ticket.title}. Press Enter for details.`);
+        card.append(element('strong', label(ticket)), element('small', ticket.assignee), element('small', `Sprint ${ticket.sprint}`));
+        if (laneOf(ticket.id) !== sourceStatus(ticket)) {
+          const note = element('small', 'Moved in preview only', 'warn');
+          note.dataset.moved = 'true';
+          card.append(note);
         }
-        section.append(heading, list);
+        else if (state === 'Blocked') card.append(element('small', 'Open prerequisite', 'warn'));
+        card.addEventListener('click', () => openTicket(ticket.id));
+        card.addEventListener('dragstart', event => {
+          dragged = ticket.id;
+          event.dataTransfer.setData('text/plain', ticket.id);
+          event.dataTransfer.effectAllowed = 'move';
+        });
+        card.addEventListener('dragend', () => { dragged = null; });
+        const item = element('li');
+        item.append(card);
+        list.append(item);
       }
+      if (!group.length) list.append(element('li', 'No tickets', 'empty'));
+      section.append(list);
+      section.addEventListener('dragover', event => { event.preventDefault(); section.classList.add('over'); });
+      section.addEventListener('dragleave', () => section.classList.remove('over'));
+      section.addEventListener('drop', event => {
+        event.preventDefault();
+        section.classList.remove('over');
+        const id = dragged ?? event.dataTransfer.getData('text/plain');
+        if (!byId.has(id)) return;
+        previewLane.set(id, state);
+        render();
+      });
       get('board').append(section);
     }
   }
@@ -159,6 +204,7 @@
     get('sprint').value = get('assignee').value = '';
     render();
   });
+  get('reset').addEventListener('click', () => { previewLane.clear(); render(); });
   render();
 </script>
 </body>
