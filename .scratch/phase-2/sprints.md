@@ -4,7 +4,7 @@ Source: [Phase 2 spec](spec.md) and the [historical delivery plan (redacted PDF)
 
 **[Open the Kanban board](board.html).** From a local checkout, open `board.html` in your browser; no server is needed. On GitHub, use **Download raw file** and open the HTML locally (the GitHub file viewer cannot run it). Keep the repo checkout if you also want the relative links to the Markdown tickets and PDF to work.
 
-The board is read-only. Change statuses, assignees, or other details in the Markdown tickets, then run `python3 .scratch/phase-2/build_board.py` from the repository root and commit the regenerated HTML with your edits. A card enters the Blocked lane while any prerequisite is still open; the original ticket status is shown in its details.
+Drag a card to preview a move between columns; nothing is saved and reload restores the ticket files. Change statuses, assignees, or other details in the Markdown tickets, then run `python3 .scratch/phase-2/build_board.py` from the repository root and commit the regenerated HTML with your edits. A card enters the Blocked lane while any prerequisite is still open; the ticket-file status is shown in its details. See the repository's [CONTRIBUTING.md](../../CONTRIBUTING.md) for branch/PR and commit rules.
 
 Ticket dependencies are hard blockers, not a suggestion that unrelated tickets wait for a sprint boundary. Garmin entitlement blocks live verification, not stub-based development. Start provider decisions early and build phone support alongside the core features to reduce Sprint 4 pressure.
 
