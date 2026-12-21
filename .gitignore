@@ -6,3 +6,7 @@ backend/.idea
 
 .DS_Store
 .env
+
+# IDE
+.idea/
+.vscode/
