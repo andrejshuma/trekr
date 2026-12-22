@@ -1,6 +1,6 @@
 # Contributing
 
-Trekr is a Vite React frontend talking to a Spring Boot REST API over PostgreSQL. This document covers workflow, branch and PR rules, testing expectations, commit style, and ticket conventions. See [`docs/trekr-delivery-plan.pdf`](docs/trekr-delivery-plan.pdf) for the sprint plan, [`docs/phase-2-behavior.md`](docs/phase-2-behavior.md) for product behavior, [`GLOSSARY.md`](GLOSSARY.md) for domain terms, and [`CONTRIBUTING-ajde-reference.md`](CONTRIBUTING-ajde-reference.md) for the Ajde source we adapted. Workflow, ticket, and PR rules follow the same structure as the Ajde `CONTRIBUTING.md`, adapted to Trekr's development workflow and local Markdown tickets.
+Trekr is a Vite React frontend talking to a Spring Boot REST API over PostgreSQL. This document covers workflow, branch and PR rules, testing expectations, commit style, and ticket conventions. See [`docs/trekr-delivery-plan.pdf`](docs/trekr-delivery-plan.pdf) for the sprint plan, [`docs/phase-2-behavior.md`](docs/phase-2-behavior.md) for product behavior, and [`GLOSSARY.md`](GLOSSARY.md) for domain terms.
 
 ## Development workflow
 
@@ -20,7 +20,7 @@ Trekr is a Vite React frontend talking to a Spring Boot REST API over PostgreSQL
 
 We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
 
-```
+```text
 feat: add discipline auto-reset
 fix(finance): guard monthly totals against paged loads
 docs: clarify ticket status vocabulary
@@ -37,8 +37,8 @@ Allowed types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `perf`, `ci`,
 
 ## Testing
 
-- Backend: `cd backend && ./mvnw test` (JUnit with H2; production uses PostgreSQL). Keep JPA entities and `db-scripts/` migrations in sync.
-- Frontend: `cd frontend && npm run build` for type/compile safety; add or update tests where the project has a test runner.
+- Backend: See [backend verification](docs/agents/workflow.md#backend-verification) for JDK 21 and disposable PostgreSQL tests. Keep JPA entities and `db-scripts/` migrations in sync.
+- Frontend: `npm run lint` and `npm run build` in `frontend/`; add or update tests where the project has a test runner.
 - New behavior needs a test or a documented manual check. Do not mark a ticket done without running the relevant checks.
 
 ## Security and data

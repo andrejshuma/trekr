@@ -18,7 +18,7 @@ playwright-cli fill e7 "New name" --submit
 playwright-cli video-stop
 
 # attach when creating the PR; alt text goes after "#" (images only)
-gh pr create --title "fix(settings): keep name after save" --body-file body.md \
+gh pr create --base dev --title "fix(settings): keep name after save" --body-file body.md \
   --attach './settings-after.png#Settings page after saving' --attach ./settings-flow.webm
 
 # or comment on an existing PR / issue

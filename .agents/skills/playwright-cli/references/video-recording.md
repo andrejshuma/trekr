@@ -194,7 +194,7 @@ Embrace creativity, overlays are powerful.
 A hero script recording is the best proof of work for a user-facing change. GitHub accepts WebM as is, so once the recording looks right, attach it with `gh` 2.99+ instead of describing the flow in words:
 
 ```bash
-gh pr create --title "feat(todo): add items inline" --body-file body.md --attach ./demo.webm
+gh pr create --base dev --title "feat(todo): add items inline" --body-file body.md --attach ./demo.webm
 gh pr comment 123 --body "Walkthrough of the new flow." --attach ./demo.webm
 gh issue comment 456 --body "Recording of the repro steps." --attach ./repro.webm
 ```
