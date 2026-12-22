@@ -16,7 +16,7 @@ From the checkout root:
 ```bash
 (cd backend && ./mvnw -q package -DskipTests)
 (cd frontend && npm ci --legacy-peer-deps)
-STACK="$PWD/.pi/skills/verify-trekr/stack.sh"
+STACK="$PWD/.agents/skills/verify-trekr/stack.sh"
 RUN=$(mktemp -d /tmp/trekr-verify.XXXXXXXX)
 PROOF=$(mktemp -d /tmp/trekr-proof.XXXXXXXX)
 SESSION=$(basename "$RUN")
