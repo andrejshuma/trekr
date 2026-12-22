@@ -1,19 +1,19 @@
 # Contributing
 
-Trekr is a Vite React frontend talking to a Spring Boot REST API over PostgreSQL. This document covers workflow, branch and PR rules, testing expectations, commit style, and ticket conventions. See [`docs/trekr-delivery-plan.pdf`](docs/trekr-delivery-plan.pdf) for the sprint plan, [`docs/phase-2-behavior.md`](docs/phase-2-behavior.md) for product behavior, [`GLOSSARY.md`](GLOSSARY.md) for domain terms, and [`CONTRIBUTING-ajde-reference.md`](CONTRIBUTING-ajde-reference.md) for the Ajde source we adapted. Workflow, ticket, and PR rules follow the same structure as the Ajde `CONTRIBUTING.md`, adapted to Trekr's `master` default branch and local Markdown tickets.
+Trekr is a Vite React frontend talking to a Spring Boot REST API over PostgreSQL. This document covers workflow, branch and PR rules, testing expectations, commit style, and ticket conventions. See [`docs/trekr-delivery-plan.pdf`](docs/trekr-delivery-plan.pdf) for the sprint plan, [`docs/phase-2-behavior.md`](docs/phase-2-behavior.md) for product behavior, [`GLOSSARY.md`](GLOSSARY.md) for domain terms, and [`CONTRIBUTING-ajde-reference.md`](CONTRIBUTING-ajde-reference.md) for the Ajde source we adapted. Workflow, ticket, and PR rules follow the same structure as the Ajde `CONTRIBUTING.md`, adapted to Trekr's development workflow and local Markdown tickets.
 
 ## Development workflow
 
-1. **Branch first.** From an up-to-date `master`, create a branch named after the work: `feat/<ticket>-<topic>`, `fix/<topic>`, or `docs/<topic>`.
+1. **Branch first.** From an up-to-date `origin/dev`, create a branch named after the work: `feat/<ticket>-<topic>`, `fix/<topic>`, or `docs/<topic>`.
 2. **One task per branch.** Keep the diff focused. Unrelated cleanups go in a separate commit or PR.
 3. **Verify.** Run the checks below for the areas you touched.
-4. **Open a PR** against `master` when the change is reviewable. Never push directly to `master`.
+4. **Open a PR** against `dev` when the change is reviewable. Never push directly to `dev` or `master`.
 5. **Get approval and merge.** At least one other human approves; merge through the GitHub PR.
 
 ## Branch and PR rules
 
 - [docs/agents/workflow.md](docs/agents/workflow.md) and [docs/agents/pull-requests.md](docs/agents/pull-requests.md) are the source of truth for agent workflow and PR gates.
-- `master` is the default branch and should stay deployable.
+- `dev` is the base for work branches and the target for work PRs. `master` is reserved for production.
 - Branch protection (required review, no bypass) is a repository-admin setting, not enforced by these docs.
 
 ## Commits

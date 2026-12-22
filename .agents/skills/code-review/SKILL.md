@@ -16,7 +16,7 @@ Run the axes in **parallel, fresh-context sub-agents** when delegation is author
 
 ### 1. Pin the fixed point
 
-Use the requested base and target if provided. For a PR use its actual base and head; for the current task branch default to its merge base with the repository's default branch. Ask if the intended range is unclear.
+Use the requested base and target if provided. For a PR use its actual base and head; for the current task branch default to its merge base with `origin/dev`. Ask if the intended range is unclear.
 
 For committed changes, inspect `git diff <base>...<target>` and `git log <base>..<target> --oneline`. For the current working tree, use `git diff --merge-base <base>` and inspect relevant untracked files (`git ls-files --others --exclude-standard`). If the review brief provides an exact diff, use it rather than guessing the range.
 
