@@ -4,11 +4,7 @@ on:
   push:
     branches: [master, dev]
   pull_request:
-    branches: [master]
-
-env:
-  BACKEND_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/trekr-backend
-  FRONTEND_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/trekr-frontend
+    branches: [master, dev]
 
 jobs:
   backend-tests:
@@ -55,6 +51,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build, backend-tests]
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    env:
+      BACKEND_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/trekr-backend
+      FRONTEND_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/trekr-frontend
     steps:
       - uses: actions/checkout@v4
 
