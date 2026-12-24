@@ -21,7 +21,7 @@ This records the product decisions from discovery for the six features in `Trekr
 
 ## Training and Garmin
 
-- A Connect Garmin screen asks the user to sign in with their Garmin account email and password (demo scope); Trekr stores a session token, never the password, and deletes it on disconnect. Backfill all accessible history, then poll for new activities. Show what came from Garmin and surface sync status.
+- A Connect Garmin screen asks the user to paste their own Garmin Personal API key (demo scope); Trekr stores it encrypted per user, never asks for a Garmin password, and deletes the key on disconnect. Backfill all accessible history, then poll for new activities. Show what came from Garmin and surface sync status.
 - Repeated delivery of a Garmin activity never creates a second session. Flag possible overlaps with manual entries for user review instead of silently overwriting them. A Trekr correction preserves the original imported metric, survives resync, and does not write back to Garmin.
 - Disconnect stops sync and removes access credentials. Retain imported history and Trekr corrections unless the user separately deletes them or the integration terms require removal. Continue to support manual logging.
 - Acceptance example: correcting an imported 10 km run to 9.8 km changes Trekr reports to 9.8 km without changing the source or being reverted by resync. Verify approved access, available activity fields/history, and automatic sync with at least two separately authorized accounts before launch.

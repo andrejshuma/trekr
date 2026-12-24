@@ -10,6 +10,6 @@
 
 **Sprint:** 5 — Integration, testing & delivery
 
-- [ ] With Andrej Shumanovski and Petar, verify Garmin SDK access and automatic sync with two separately signed-in accounts; record actual backfill reach, supported fields, and any retention conditions.
+- [ ] With Andrej Shumanovski and Petar, verify Garmin Personal API access and automatic sync with two accounts, each holding its own key; record actual backfill reach, supported fields, and any retention conditions.
 - [ ] Confirm permitted and working US, Macedonian, crypto, and dated FX sources, and verify displayed quote/currency values and freshness against the feeds.
 - [ ] With Petar, verify pilot AI terms and retention, evaluated suggestion and action quality, consent and data minimization, and analysis reliability. Log unresolved gates as no-go; do not send real pilot data to unapproved services.
