@@ -12,7 +12,7 @@ Ticket dependencies are hard blockers, not a suggestion that unrelated tickets w
 
 - [01: Close out the Phase 1 baseline](issues/01-close-out-phase-1.md) — Andrej Shumanovski
 - [02: Verify and update the delivery baseline](issues/02-verify-delivery-baseline.md) — Andrej Stojanovski
-- [03: Start official Garmin onboarding](issues/03-start-garmin-onboarding.md) — Petar Srbinovski
+- [03: Settle the Garmin integration route](issues/03-start-garmin-onboarding.md) — Petar Srbinovski
 - [04: Qualify an assistant provider](issues/04-qualify-assistant-provider.md) — Petar Srbinovski
 
 ## Sprint 2 — Design & groundwork

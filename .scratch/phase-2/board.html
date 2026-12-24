@@ -117,14 +117,14 @@
   },
   {
     "id": "03",
-    "title": "Start official Garmin onboarding",
+    "title": "Settle the Garmin integration route",
     "path": "03-start-garmin-onboarding.md",
     "blockers": [],
-    "summary": "Start the official multi-user Garmin onboarding early and give implementers a concrete integration contract.",
-    "status": "ready-for-agent",
+    "summary": "Settle how Trekr talks to Garmin and give implementers a concrete integration contract. Decision 2026-12-24 (Petar, revised same day): use Garmin's free Personal API with per-user API keys (demo scope) — no application approval, no Python sidecar; see the contract for rationale and accepted risks.",
+    "status": "resolved",
     "assignee": "Petar Srbinovski",
     "sprint": "1 — Foundation & infrastructure",
-    "details": "- [ ] Submit the Garmin developer application or verify its existing status. Record outstanding approval or access requirements, responsible person, and next check.\n- [ ] Document the authorized OAuth flow, expected activity fields and units, accessible history, update mechanism, and terms for storage and disconnect. Identify assumptions for HTTP stubs.\n- [ ] Record how two separate test accounts will be authorized for live verification. Closing this ticket does not imply access has been granted."
+    "details": "- [x] Choose the Garmin integration route (official API, community SDK, per-user Personal API keys); record the decision, rationale, and accepted risks.\n- [x] Document the sign-in flow, readable data and fields, history/backfill reach, update mechanism, disconnect behavior, and HTTP stub assumptions.\n- [x] Record how two separate test accounts will be signed in for live verification. This ticket does not imply any access has been granted.\n\n## Answer\n\nIntegration contract recorded in [garmin-onboarding.md](../garmin-onboarding.md): per-user Garmin Personal API keys pasted by the user, stored encrypted per Trekr user; key → 24 h JWT exchange verified live on 2026-12-24 (HTTP 200, real activities); full history backfill, polling updates, key deletion on disconnect, stub and two-account live-verification plans. Spec, behavior doc, and tickets 15/16/25 reworked to match."
   },
   {
     "id": "04",
@@ -267,7 +267,7 @@
     "status": "ready-for-agent",
     "assignee": "Andrej Shumanovski",
     "sprint": "4 — Garmin, assistant & mobile",
-    "details": "- [ ] Use official multi-user OAuth with server-held credentials; show connection and sync status in the UI with Jane. Never ask for a Garmin password or personal API key.\n- [ ] Demonstrate automatic new-activity delivery against provider stubs, including retries, token refresh, and one session per account and Garmin activity.\n- [ ] Disconnect removes usable credentials and prevents future sync. Andrej Stojanovski verifies scheduled delivery and secret handling in development."
+    "details": "- [ ] Use Garmin's free Personal API: users paste their own Personal API key; Trekr stores it encrypted per user and never asks for a Garmin password. Show connection and sync status in the UI with Jane.\n- [ ] Demonstrate automatic new-activity delivery against provider stubs, including retries, token refresh, and one session per account and Garmin activity.\n- [ ] Disconnect removes usable credentials and prevents future sync. Andrej Stojanovski verifies scheduled delivery and secret handling in development."
   },
   {
     "id": "16",
@@ -280,7 +280,7 @@
     "status": "ready-for-agent",
     "assignee": "Andrej Shumanovski",
     "sprint": "4 — Garmin, assistant & mobile",
-    "details": "- [ ] Backfill all officially accessible history; show import origin and status. Flag probable overlaps with manual sessions instead of merging or overwriting.\n- [ ] Keep the original metric and separate correction. A run imported at 10 km and corrected to 9.8 km is shown as 9.8 km in Trekr reports and survives resync without Garmin write-back.\n- [ ] With Petar and Jane, verify field normalization, deduplication and UI correction. Disconnect retains history and corrections unless the user deletes them or integration terms require removal."
+    "details": "- [ ] Backfill all history the Personal API can reach; show import origin and status. Flag probable overlaps with manual sessions instead of merging or overwriting.\n- [ ] Keep the original metric and separate correction. A run imported at 10 km and corrected to 9.8 km is shown as 9.8 km in Trekr reports and survives resync without Garmin write-back.\n- [ ] With Petar and Jane, verify field normalization, deduplication and UI correction. Disconnect retains history and corrections unless the user deletes them or integration terms require removal."
   },
   {
     "id": "17",
@@ -423,7 +423,7 @@
     "status": "ready-for-agent",
     "assignee": "Andrej Stojanovski",
     "sprint": "5 — Integration, testing & delivery",
-    "details": "- [ ] With Andrej Shumanovski and Petar, verify official Garmin access and automatic sync with two separately authorized accounts; record actual backfill reach, supported fields, and any retention conditions.\n- [ ] Confirm permitted and working US, Macedonian, crypto, and dated FX sources, and verify displayed quote/currency values and freshness against the feeds.\n- [ ] With Petar, verify pilot AI terms and retention, evaluated suggestion and action quality, consent and data minimization, and analysis reliability. Log unresolved gates as no-go; do not send real pilot data to unapproved services."
+    "details": "- [ ] With Andrej Shumanovski and Petar, verify Garmin Personal API access and automatic sync with two accounts, each holding its own key; record actual backfill reach, supported fields, and any retention conditions.\n- [ ] Confirm permitted and working US, Macedonian, crypto, and dated FX sources, and verify displayed quote/currency values and freshness against the feeds.\n- [ ] With Petar, verify pilot AI terms and retention, evaluated suggestion and action quality, consent and data minimization, and analysis reliability. Log unresolved gates as no-go; do not send real pilot data to unapproved services."
   },
   {
     "id": "26",
