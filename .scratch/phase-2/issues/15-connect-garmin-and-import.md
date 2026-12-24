@@ -10,6 +10,6 @@
 
 **Sprint:** 4 — Garmin, assistant & mobile
 
-- [ ] Use official multi-user OAuth with server-held credentials; show connection and sync status in the UI with Jane. Never ask for a Garmin password or personal API key.
+- [ ] Use the community `python-garminconnect` SDK: users sign in with their Garmin email/password, Trekr stores a session token per user (never the password). Show connection and sync status in the UI with Jane. Never ask for a personal Garmin API key.
 - [ ] Demonstrate automatic new-activity delivery against provider stubs, including retries, token refresh, and one session per account and Garmin activity.
 - [ ] Disconnect removes usable credentials and prevents future sync. Andrej Stojanovski verifies scheduled delivery and secret handling in development.
