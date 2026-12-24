@@ -19,11 +19,11 @@ Accepted risks, on the record:
 
 1. **Create:** user signs in to Garmin Connect → settings → Personal API (`connect.garmin.com/app/settings/personalApiToken`) → generates a key → pastes it into Trekr's Connect Garmin screen.
 2. **Store:** encrypted at rest per Trekr user (same secret-handling rules as `JWT_SECRET`-adjacent data; ticket 06 decides the mechanism). Never in logs, responses, or the repo.
-3. **Use:** `Authorization: Bearer <key>` against the Connect API endpoints (see §3). No OAuth exchange, no refresh tokens, no passwords.
-4. **Rotate/expire:** if requests start failing auth (401/403), mark the connection `needs_reauth` and ask the user for a fresh key; do not retry blindly.
+3. **Use:** the key itself never touches data endpoints. Exchange it for a short-lived JWT: `POST https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token` with `Authorization: ApiKey <key>` returns the access token as plain text (24 h, no refresh token); call data endpoints on `personal.connectapi.garmin.com` with `Authorization: Bearer <jwt>`. No OAuth dance, no passwords.
+4. **Rotate/expire:** re-exchange the key when the JWT expires or a call answers 401; if the exchange itself fails (revoked key), mark the connection `needs_reauth` and ask the user for a fresh key.
 5. **Disconnect:** delete the stored key; sync stops. Retain imported sessions and corrections unless the user deletes them or we decide otherwise (spec story 31). No Garmin write-back at any point (non-goal).
 
-**Verify before building (open item):** confirm with a real key via curl that `connectapi.garmin.com` activity endpoints accept a Personal API key as bearer (the community SDK uses SSO-obtained OAuth tokens, not personal keys). If they don't, the route collapses back to the SDK decision — re-open ticket 03.
+**Verified 2026-12-24** with a real key: token exchange + `GET /activitylist-service/activities/search/activities` returned HTTP 200 with live activities (`activityId`, `activityType`, `distance`, `duration`, `averageHR`, `beginTimestamp`, …). Sending the raw key as a Bearer fails with 401 "Token is not active" — always exchange first.
 
 ## 3. Data we can read (enough for tickets 15/16)
 
@@ -50,6 +50,8 @@ Per spec "Live gates": at least **two accounts, each with its own Personal API k
 
 ## Sources
 
-- Garmin Personal API setup: <https://connect.garmin.com/app/settings/personalApiToken>
+- Garmin Personal API key page: <https://connect.garmin.com/app/settings/personalApiToken>
+- Garmin Personal API program page (key → token flow, expiration choice): <https://developer.garmin.com/gc-developer-program/personal/personal-api>
+- Community notes on the live Personal API (base URL, 24 h JWT, gotchas; checked 2026-12-24): <https://github.com/hannta/garmin-connect-personal-api-mcp/blob/main/docs/garmin-api-notes.md>
 - Garmin Connect Developer Program overview (tiers; rejected alternatives): <https://developer.garmin.com/gc-developer-program/overview/>; Personal FAQ: <https://developer.garmin.com/gc-developer-program/personal/personal-faq/>
 - `cyberjunky/python-garminconnect` `docs/API_ENDPOINTS.md` (endpoint map for the same Connect APIs; checked 2026-12-24)

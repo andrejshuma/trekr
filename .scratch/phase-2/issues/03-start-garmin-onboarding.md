@@ -16,4 +16,4 @@
 
 ## Answer
 
-Integration contract recorded in [garmin-onboarding.md](../garmin-onboarding.md): per-user Garmin Personal API keys pasted by the user, stored encrypted per Trekr user, full history backfill, polling updates, key deletion on disconnect, stub and two-account live-verification plans, plus the open curl check that Personal keys authenticate against the Connect endpoints. Spec, behavior doc, and tickets 15/16/25 reworked to match.
+Integration contract recorded in [garmin-onboarding.md](../garmin-onboarding.md): per-user Garmin Personal API keys pasted by the user, stored encrypted per Trekr user; key → 24 h JWT exchange verified live on 2026-12-24 (HTTP 200, real activities); full history backfill, polling updates, key deletion on disconnect, stub and two-account live-verification plans. Spec, behavior doc, and tickets 15/16/25 reworked to match.
