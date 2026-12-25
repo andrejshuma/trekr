@@ -132,10 +132,10 @@
     "path": "04-qualify-assistant-provider.md",
     "blockers": [],
     "summary": "Evaluate an OpenAI-compatible development candidate without using real Trekr user data.",
-    "status": "ready-for-agent",
+    "status": "resolved",
     "assignee": "Petar Srbinovski",
     "sprint": "1 — Foundation & infrastructure",
-    "details": "- [ ] Use synthetic tracking fixtures to show a contextual response and structured tool requests, including invalid requests and provider errors.\n- [ ] Record cost and usage limits, prompt/context minimization, retention, permitted use, and tool-call behavior. Distinguish a workable development endpoint from a provider approved for pilot data.\n- [ ] Record the recommended development endpoint/model and a path to change providers through server configuration."
+    "details": "- [x] Use synthetic tracking fixtures to show a contextual response and structured tool requests, including invalid requests and provider errors.\n- [x] Record cost and usage limits, prompt/context minimization, retention, permitted use, and tool-call behavior. Distinguish a workable development endpoint from a provider approved for pilot data.\n- [x] Record the recommended development endpoint/model and a path to change providers through server configuration.\n\n## Answer\n\nQualified NVIDIA Build (`https://integrate.api.nvidia.com/v1`, model\n`nvidia/nemotron-3.5-lightning-30b-a3b`) as a workable **development-only** candidate;\nits trial terms record input/output for NVIDIA product improvement, so it is **not**\napproved for real pilot data (see `.scratch/phase-2/assistant-provider.md` for the full\nrecord: limits, retention, minimization, tool-call behavior, sources).\n\nContextual responses, structured tool requests, invalid requests, and provider errors\n(429/500) are qualified by `AssistantProviderTests` (7 tests) against a synthetic\ntracking fixture through a stub HTTP boundary — no real provider calls in CI. Provider\nswitching is server-config only: `ASSISTANT_BASE_URL` / `ASSISTANT_API_KEY` /\n`ASSISTANT_MODEL` (spec story 53). Backend verification: `./mvnw test` → 8/8 pass."
   },
   {
     "id": "05",

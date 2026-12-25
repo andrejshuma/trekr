@@ -1,0 +1,14 @@
+{
+  "note": "Synthetic tracking fixtures for ticket 04 provider tests. No real Trekr user data.",
+  "user": "synthetic-test-user",
+  "week": {"from": "2026-12-14", "to": "2026-12-20"},
+  "expenses": [
+    {"date": "2026-12-15", "category": "food", "amount": 450.00, "currency": "MKD"},
+    {"date": "2026-12-17", "category": "transport", "amount": 300.00, "currency": "MKD"},
+    {"date": "2026-12-19", "category": "food", "amount": 500.00, "currency": "MKD"}
+  ],
+  "trainingSessions": [
+    {"date": "2026-12-16", "type": "running", "distanceKm": 10.2},
+    {"date": "2026-12-18", "type": "strength", "durationMinutes": 45}
+  ]
+}
